@@ -79,7 +79,6 @@ textarea{flex:1;resize:none;border:0;outline:0;background:none;color:var(--text)
 </div>
 <script>
 (function(){
-var API_BASE="https://YOUR-APP.onrender.com";
 var $=function(i){return document.getElementById(i)};
 var chats=[],cur=null,busy=false,ctrl=null,sample=null,KEY="zamlod:chats";
 var SYS="You are Zamlod, a friendly, capable AI assistant. Answer clearly and concisely. Use short paragraphs, and fenced code blocks for code. Reply in the user’s language.";
@@ -161,7 +160,7 @@ async function send(){
     var P={balanced:"",concise:" Keep every answer very short.",detailed:" Give thorough, step-by-step answers.",playful:" Be witty and playful."};
     h[0]={role:"user",content:SYS+P[$("style").value]+"\n\nConversation starts here.\n\n"+h[0].content};
     ctrl=new AbortController();
-    var resp=await fetch(API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:h}),signal:ctrl.signal});
+    var resp=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:h}),signal:ctrl.signal});
     var j=await resp.json();if(!resp.ok)throw {message:j.error||"Request failed"};
     var r={text:j.text};body.classList.remove("dots");render(body,r.text);
     bot.content=(r&&r.text)||bot.content;
