@@ -1,6 +1,0 @@
-{
-  "appId": "com.zamlod.app",
-  "appName": "Zamlod",
-  "webDir": "www",
-  "server": { "androidScheme": "https" }
-}
